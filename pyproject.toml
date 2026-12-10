@@ -30,11 +30,11 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/aksharahegde/local-ci-act"
-Documentation = "https://github.com/aksharahegde/local-ci-act#readme"
-Issues = "https://github.com/aksharahegde/local-ci-act/issues"
-Changelog = "https://github.com/aksharahegde/local-ci-act/blob/main/CHANGELOG.md"
-Source = "https://github.com/aksharahegde/local-ci-act"
+Homepage = "https://github.com/aksharahegde/local-act-ci"
+Documentation = "https://github.com/aksharahegde/local-act-ci#readme"
+Issues = "https://github.com/aksharahegde/local-act-ci/issues"
+Changelog = "https://github.com/aksharahegde/local-act-ci/blob/main/CHANGELOG.md"
+Source = "https://github.com/aksharahegde/local-act-ci"
 
 [project.optional-dependencies]
 mcp = ["mcp>=1.23.0,<2"]

@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement through GitHub private vulnerability reporting (https://github.com/aksharahegde/local-ci-act/security/advisories/new) or by opening an issue at https://github.com/aksharahegde/local-ci-act/issues. Do not include sensitive details in a public issue. Ask for a private channel instead.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement through GitHub private vulnerability reporting (https://github.com/aksharahegde/local-act-ci/security/advisories/new) or by opening an issue at https://github.com/aksharahegde/local-act-ci/issues. Do not include sensitive details in a public issue. Ask for a private channel instead.
 
 All complaints will be reviewed and investigated promptly and fairly.
 

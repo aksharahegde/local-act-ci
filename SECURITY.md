@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Use GitHub private vulnerability reporting: https://github.com/aksharahegde/local-ci-act/security/advisories/new
+Use GitHub private vulnerability reporting: https://github.com/aksharahegde/local-act-ci/security/advisories/new
 
 Do not open a public issue for a vulnerability. If private reporting is unavailable, open an issue asking for a private channel and omit details.
 

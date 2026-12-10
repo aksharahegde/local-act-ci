@@ -34,7 +34,7 @@ lci setup --agent all          # print the configuration for every supported age
 lci setup --agent claude --write
 ```
 
-Supported targets: Claude Code, Codex, Cursor, Gemini CLI, and a generic `AGENTS.md` block. `--write` asks before overwriting an existing entry and skips repository files that are symlinks pointing outside the working directory. The MCP server runs as `uvx --from 'local-ci-act[mcp]' lci mcp`. Keep `run_workflow` on "ask" in the agent's permissions. See [docs/agents.md](https://github.com/aksharahegde/local-ci-act/blob/main/docs/agents.md).
+Supported targets: Claude Code, Codex, Cursor, Gemini CLI, and a generic `AGENTS.md` block. `--write` asks before overwriting an existing entry and skips repository files that are symlinks pointing outside the working directory. The MCP server runs as `uvx --from 'local-ci-act[mcp]' lci mcp`. Keep `run_workflow` on "ask" in the agent's permissions. See [docs/agents.md](https://github.com/aksharahegde/local-act-ci/blob/main/docs/agents.md).
 
 ## Commands
 
@@ -52,7 +52,7 @@ Supported targets: Claude Code, Codex, Cursor, Gemini CLI, and a generic `AGENTS
 | `lci clear [--days N] [--yes]` | Delete finished runs and logs. |
 | `lci version` | Package, act and image versions. |
 
-Environment: `LCI_HOME` (data directory), `LCI_NO_RECORD=1` (run without recording). Configuration keys are in [docs/configuration.md](https://github.com/aksharahegde/local-ci-act/blob/main/docs/configuration.md).
+Environment: `LCI_HOME` (data directory), `LCI_NO_RECORD=1` (run without recording). Configuration keys are in [docs/configuration.md](https://github.com/aksharahegde/local-act-ci/blob/main/docs/configuration.md).
 
 ## Supported platforms
 
@@ -76,7 +76,7 @@ act does not reproduce every GitHub behavior:
 - Log files on disk are raw. They may contain secrets that act did not mask. Redaction applies when logs are served. The data directory is `0700` and its files `0600`; lci refuses a data directory owned by another user.
 - `.env` is never loaded. `--env-file /dev/null` is passed unless `--env-file` is given.
 
-Details: [docs/security.md](https://github.com/aksharahegde/local-ci-act/blob/main/docs/security.md) and [SECURITY.md](https://github.com/aksharahegde/local-ci-act/blob/main/SECURITY.md).
+Details: [docs/security.md](https://github.com/aksharahegde/local-act-ci/blob/main/docs/security.md) and [SECURITY.md](https://github.com/aksharahegde/local-act-ci/blob/main/SECURITY.md).
 
 ## Uninstall
 
@@ -91,8 +91,8 @@ rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/local-ci-act"
 
 ## More
 
-[Configuration](https://github.com/aksharahegde/local-ci-act/blob/main/docs/configuration.md), [agents](https://github.com/aksharahegde/local-ci-act/blob/main/docs/agents.md), [troubleshooting](https://github.com/aksharahegde/local-ci-act/blob/main/docs/troubleshooting.md), [architecture](https://github.com/aksharahegde/local-ci-act/blob/main/docs/architecture.md), [security](https://github.com/aksharahegde/local-ci-act/blob/main/docs/security.md), [releasing](https://github.com/aksharahegde/local-ci-act/blob/main/docs/releasing.md), [contributing](https://github.com/aksharahegde/local-ci-act/blob/main/CONTRIBUTING.md), [changelog](https://github.com/aksharahegde/local-ci-act/blob/main/CHANGELOG.md).
+[Configuration](https://github.com/aksharahegde/local-act-ci/blob/main/docs/configuration.md), [agents](https://github.com/aksharahegde/local-act-ci/blob/main/docs/agents.md), [troubleshooting](https://github.com/aksharahegde/local-act-ci/blob/main/docs/troubleshooting.md), [architecture](https://github.com/aksharahegde/local-act-ci/blob/main/docs/architecture.md), [security](https://github.com/aksharahegde/local-act-ci/blob/main/docs/security.md), [releasing](https://github.com/aksharahegde/local-act-ci/blob/main/docs/releasing.md), [contributing](https://github.com/aksharahegde/local-act-ci/blob/main/CONTRIBUTING.md), [changelog](https://github.com/aksharahegde/local-act-ci/blob/main/CHANGELOG.md).
 
 ## License
 
-MIT. See [LICENSE](https://github.com/aksharahegde/local-ci-act/blob/main/LICENSE).
+MIT. See [LICENSE](https://github.com/aksharahegde/local-act-ci/blob/main/LICENSE).

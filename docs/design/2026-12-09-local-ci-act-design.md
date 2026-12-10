@@ -46,7 +46,7 @@ Anti-goals (failure even if it works)
 - Platforms: macOS (Intel and Apple Silicon) and Linux are supported. WSL2 is best effort.
 - Container runtimes: Docker Desktop, OrbStack and Colima supported. Rootless Podman is best effort: docs plus a `doctor` warning, no CI coverage.
 - License: MIT (matches nektos/act).
-- Distribution: PyPI package `local-ci-act`, installed with `uv tool install` or `pipx install`. Source repo `github.com/aksharahegde/local-ci-act`.
+- Distribution: PyPI package `local-ci-act`, installed with `uv tool install` or `pipx install`. Source repo `github.com/aksharahegde/local-act-ci`.
 - CLI name `lci`. No command named `act` is installed.
 - Dashboard and MCP server bind to `127.0.0.1` only.
 
@@ -293,6 +293,6 @@ Builder-side calls (made while writing this doc, owner may override):
 
 Commit identity: author name `aksharahegde` with the owner's own GitHub account email, set in repo-local git config. The email is not written into any repo file.
 
-PyPI: name `local-ci-act` free as of 2026-12-09. The owner performs the Trusted Publishing setup later; the plan ships `docs/releasing.md` with step-by-step instructions (PyPI account and 2FA, pending publisher for `aksharahegde/local-ci-act`, workflow `release.yml`, environment `pypi`, GitHub environment protection, first tag, TestPyPI dry run).
+PyPI: name `local-ci-act` free as of 2026-12-09. The owner performs the Trusted Publishing setup later; the plan ships `docs/releasing.md` with step-by-step instructions (PyPI account and 2FA, pending publisher for `aksharahegde/local-act-ci`, workflow `release.yml`, environment `pypi`, GitHub environment protection, first tag, TestPyPI dry run).
 
 Status: approved by owner 2026-12-09.
