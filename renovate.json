@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["custom.regex", "github-actions", "pep621", "pip_requirements"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^src/local_ci_act/image/versions\\.toml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+) extractVersion=(?<extractVersion>\\S+)\\nact_version = \"(?<currentValue>[^\"]+)\"",
+        "# renovate: datasource=docker depName=(?<depName>\\S+) currentValue=(?<currentValue>\\S+)\\nalpine_digest = \"(?<currentDigest>sha256:[0-9a-f]{64})\"",
+        "# renovate: datasource=docker\\nubuntu_runner_image = \"(?<depName>[^:\"]+):(?<currentValue>[^@\"]+)@(?<currentDigest>sha256:[0-9a-f]{64})\""
+      ]
+    }
+  ]
+}

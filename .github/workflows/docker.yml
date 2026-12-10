@@ -1,0 +1,74 @@
+name: docker
+
+on:
+  pull_request:
+    paths:
+      - "src/local_ci_act/image/**"
+      - ".github/workflows/docker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Compare pinned checksums with the act release
+        run: |
+          python - <<'PY'
+          import tomllib
+          import urllib.request
+          from pathlib import Path
+
+          pins = tomllib.loads(Path("src/local_ci_act/image/versions.toml").read_text(encoding="utf-8"))
+          url = f"https://github.com/nektos/act/releases/download/v{pins['act_version']}/checksums.txt"
+          with urllib.request.urlopen(url, timeout=30) as response:
+              lines = response.read().decode("utf-8").splitlines()
+          published = {parts[1]: parts[0] for parts in (line.split() for line in lines) if len(parts) == 2}
+          expected = {
+              "act_Linux_x86_64.tar.gz": pins["act_sha256"]["amd64"],
+              "act_Linux_arm64.tar.gz": pins["act_sha256"]["arm64"],
+          }
+          for archive, digest in expected.items():
+              if published.get(archive) != digest:
+                  raise SystemExit(f"checksum mismatch for {archive}")
+          PY
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Read pins
+        id: pins
+        run: |
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import tomllib
+          from pathlib import Path
+
+          pins = tomllib.loads(Path("src/local_ci_act/image/versions.toml").read_text(encoding="utf-8"))
+          print(f"act_version={pins['act_version']}")
+          print(f"alpine_digest={pins['alpine_digest']}")
+          print(f"amd64={pins['act_sha256']['amd64']}")
+          print(f"arm64={pins['act_sha256']['arm64']}")
+          PY
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: src/local_ci_act/image
+          platforms: linux/amd64,linux/arm64
+          push: false
+          build-args: |
+            ALPINE_DIGEST=${{ steps.pins.outputs.alpine_digest }}
+            ACT_VERSION=${{ steps.pins.outputs.act_version }}
+            ACT_SHA256_AMD64=${{ steps.pins.outputs.amd64 }}
+            ACT_SHA256_ARM64=${{ steps.pins.outputs.arm64 }}
+      - name: Run act --version
+        run: |
+          docker buildx build --load --platform linux/amd64 \
+            --build-arg ALPINE_DIGEST=${{ steps.pins.outputs.alpine_digest }} \
+            --build-arg ACT_VERSION=${{ steps.pins.outputs.act_version }} \
+            --build-arg ACT_SHA256_AMD64=${{ steps.pins.outputs.amd64 }} \
+            --build-arg ACT_SHA256_ARM64=${{ steps.pins.outputs.arm64 }} \
+            -t local-ci-act:check src/local_ci_act/image
+          docker run --rm local-ci-act:check --version

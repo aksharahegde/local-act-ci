@@ -1,0 +1,7 @@
+[CI/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test] ⭐ Run Main actions/checkout@v4
+[CI/test]   ✅  Success - Main actions/checkout@v4 [900ms]
+[CI/test]   ⏭  Skipped - Main deploy
+[CI/test] ⭐ Run Main npm run lint
+[CI/test]   ✅  Success - Main npm run lint [3.2s]
+[CI/test] 🏁  Job succeeded

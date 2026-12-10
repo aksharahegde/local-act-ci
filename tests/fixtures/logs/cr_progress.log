@@ -1,0 +1,6 @@
+[CI/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=false[CI/test]   | Pulling fs layer 0%[CI/test]   | Downloading 45%[CI/test]   | Downloading 100%[CI/test]   | Pull complete
+[CI/test] ⭐ Run Main actions/checkout@v4
+[CI/test]   | Receiving objects: 20%[CI/test]   | Receiving objects: 100%[CI/test]   ✅  Success - Main actions/checkout@v4 [1.5s]
+[CI/test] ⭐ Run Main npm test[CI/test]   | running[CI/test]   ✅  Success - Main npm test [2.1s]
+[CI/test] 🏁  Job succeeded

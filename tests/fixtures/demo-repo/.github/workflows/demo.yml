@@ -1,0 +1,14 @@
+name: demo
+
+on: push
+
+jobs:
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+
+  bad:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1

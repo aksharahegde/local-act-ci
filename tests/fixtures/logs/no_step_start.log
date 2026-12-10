@@ -1,0 +1,4 @@
+[CI/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test]   ✅  Success - Main actions/checkout@v4 [1.0s]
+[CI/test]   ❌  Failure - Main npm test [2.0s]
+[CI/test] 🏁  Job failed

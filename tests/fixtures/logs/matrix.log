@@ -1,0 +1,10 @@
+[CI/test-1] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test-2] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test-1] ⭐ Run Main npm test
+[CI/test-2] ⭐ Run Main npm test
+[CI/test-2]   | [32mok[0m node 22
+[CI/test-1]   | ok node 20
+[CI/test-2]   ✅  Success - Main npm test [4.0s]
+[CI/test-1]   ❌  Failure - Main npm test [3.5s]
+[CI/test-2] 🏁  Job succeeded
+[CI/test-1] 🏁  Job failed

@@ -1,0 +1,9 @@
+[CI/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test] ⭐ Run Main actions/checkout@v4
+[CI/test]   ✅  Success - Main actions/checkout@v4 [1.1s]
+[CI/test] ⭐ Run Main npm test
+[CI/test]   | [31mFAIL[0m src/app.test.js
+[CI/test]   | Tests: 1 failed, 2 passed
+[CI/test]   ❌  Failure - Main npm test [2.5s]
+[CI/test] exitcode '1': failure
+[CI/test] 🏁  Job failed

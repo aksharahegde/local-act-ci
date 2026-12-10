@@ -1,0 +1,15 @@
+.venv/
+.superpowers/
+dist/
+build/
+__pycache__/
+*.py[cod]
+.coverage
+htmlcov/
+*.egg-info
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.secrets
+.vars

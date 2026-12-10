@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "local-ci-act"
+dynamic = ["version"]
+description = "Run GitHub Actions locally with act in Docker, record runs to SQLite, and inspect them in a local dashboard."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "aksharahegde" }]
+keywords = ["github-actions", "act", "ci", "docker", "mcp", "developer-tools"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/aksharahegde/local-ci-act"
+Documentation = "https://github.com/aksharahegde/local-ci-act#readme"
+Issues = "https://github.com/aksharahegde/local-ci-act/issues"
+Changelog = "https://github.com/aksharahegde/local-ci-act/blob/main/CHANGELOG.md"
+Source = "https://github.com/aksharahegde/local-ci-act"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.23.0,<2"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "build", "twine"]
+
+[project.scripts]
+lci = "local_ci_act.cli:main"
+
+[tool.hatch.version]
+path = "src/local_ci_act/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/local_ci_act"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "scripts", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["e2e: real act runs in Docker, needs LCI_E2E=1"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["docs", ".superpowers"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

@@ -1,0 +1,10 @@
+# renovate: datasource=github-releases depName=nektos/act extractVersion=^v(?<version>.+)$
+act_version = "0.2.99"
+# renovate: datasource=docker depName=alpine currentValue=3
+alpine_digest = "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+# renovate: datasource=docker
+ubuntu_runner_image = "catthehacker/ubuntu:act-latest@sha256:db781e887cc8caf5b0bc42ae9b8101b2a882c8fd1c29070b64d73b3cd5a7fd39"
+
+[act_sha256]
+amd64 = "244abf6b011257ae959be907d618a8243863991020190c9107e151b545e32cdd"
+arm64 = "e7544abd0d74a06fd63a158a45c0f935c54a3f8759bf4c615034b1eb66d3a950"

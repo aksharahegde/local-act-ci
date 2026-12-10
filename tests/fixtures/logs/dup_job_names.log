@@ -1,0 +1,8 @@
+[CI/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test] ⭐ Run Main npm test
+[CI/test]   ✅  Success - Main npm test [2.0s]
+[CI/test] 🏁  Job succeeded
+[Release/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[Release/test] ⭐ Run Main make check
+[Release/test]   ✅  Success - Main make check [1m2.5s]
+[Release/test] 🏁  Job succeeded

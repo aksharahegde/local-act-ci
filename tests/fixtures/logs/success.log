@@ -1,0 +1,9 @@
+[CI/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[CI/test]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=false
+[CI/test] ⭐ Run Main actions/checkout@v4
+[CI/test]   ✅  Success - Main actions/checkout@v4 [1.234s]
+[CI/test] ⭐ Run Main npm test
+[CI/test]   | [32mPASS[0m src/app.test.js
+[CI/test]   | Tests: 3 passed
+[CI/test]   ✅  Success - Main npm test [2.5s]
+[CI/test] 🏁  Job succeeded
