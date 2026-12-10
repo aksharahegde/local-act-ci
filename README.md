@@ -27,6 +27,20 @@ For the MCP server used by coding agents, install the extra: `uv tool install 'l
 
 `lci run push -j test` and `lci run -W .github/workflows/ci.yml` forward their arguments to act. The recorder prints `lci: run <id>` on stderr when the run starts.
 
+## Dashboard
+
+`lci ui` lists recorded runs with status, branch, commit and command, and filters them by repository, status or search text.
+
+![Run history in the lci dashboard](https://raw.githubusercontent.com/aksharahegde/local-act-ci/main/docs/images/dashboard-runs.png)
+
+A run page shows each job and step with its duration, marks the failing step, and tails the log with search and per-job filtering. Re-run repeats the recorded command.
+
+![A failed run with the failing step and its log](https://raw.githubusercontent.com/aksharahegde/local-act-ci/main/docs/images/dashboard-run-failure.png)
+
+The page follows the system color scheme.
+
+![A passing run in dark mode](https://raw.githubusercontent.com/aksharahegde/local-act-ci/main/docs/images/dashboard-run-dark.png)
+
 ## Agent setup
 
 ```sh
