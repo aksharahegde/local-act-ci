@@ -26,6 +26,33 @@ def test_server_registers_six_tools(tmp_path: Path) -> None:
     assert {tool.name for tool in tools} == TOOLS
 
 
+def test_tools_have_complete_annotations(tmp_path: Path) -> None:
+    server = make_server(tmp_path)
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}  # type: ignore[attr-defined]
+
+    for tool in tools.values():
+        annotations = tool.annotations
+        assert annotations is not None
+        assert all(
+            isinstance(getattr(annotations, field), bool)
+            for field in ("readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint")
+        )
+
+    assert tools["run_workflow"].annotations.model_dump(exclude={"title"}) == {
+        "readOnlyHint": False,
+        "destructiveHint": True,
+        "idempotentHint": False,
+        "openWorldHint": True,
+    }
+    for name in TOOLS - {"run_workflow"}:
+        assert tools[name].annotations.model_dump(exclude={"title"}) == {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        }
+
+
 def test_descriptions_include_untrusted_notice(tmp_path: Path) -> None:
     server = make_server(tmp_path)
     tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}  # type: ignore[attr-defined]
