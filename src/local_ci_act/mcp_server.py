@@ -25,12 +25,27 @@ async def _offload(fn: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> T:
 
 def build_server(ws: Workspace) -> "FastMCP":
     from mcp.server.fastmcp import FastMCP
+    from mcp.types import ToolAnnotations
 
     server = FastMCP("local-ci-act")
+
+    read_only = ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+    run_side_effects = ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=True,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
 
     @server.tool(
         name="list_workflows",
         description="List the workflow jobs in this repository (job id, workflow file, events) using act in Docker.",
+        annotations=read_only,
     )
     async def list_workflows() -> list[dict[str, object]]:
         return [asdict(job) for job in await _offload(mcp_tools.list_workflows, ws)]
@@ -41,6 +56,7 @@ def build_server(ws: Workspace) -> "FastMCP":
             "Start a workflow run in the background and return its run_id. Only one run may be active per "
             "repository. Poll with get_run."
         ),
+        annotations=run_side_effects,
     )
     async def run_workflow(
         event: str = "push",
@@ -56,6 +72,7 @@ def build_server(ws: Workspace) -> "FastMCP":
         description=(
             "Get a recorded run with its jobs and steps. wait_seconds (0 to 120) waits for a running run to finish."
         ),
+        annotations=read_only,
     )
     async def get_run(run_id: str, wait_seconds: int = 0) -> dict[str, object]:
         return await _offload(mcp_tools.get_run, ws, run_id, wait_seconds)
@@ -63,6 +80,7 @@ def build_server(ws: Workspace) -> "FastMCP":
     @server.tool(
         name="get_failing_step",
         description=f"Get the first failed job and step of a run with the last 200 log lines. {UNTRUSTED_NOTICE}",
+        annotations=read_only,
     )
     async def get_failing_step(run_id: str) -> dict[str, str]:
         step = await _offload(mcp_tools.get_failing_step, ws, run_id)
@@ -71,6 +89,7 @@ def build_server(ws: Workspace) -> "FastMCP":
     @server.tool(
         name="get_log_tail",
         description=f"Get the last lines (1 to 500) of a run log with secrets redacted. {UNTRUSTED_NOTICE}",
+        annotations=read_only,
     )
     async def get_log_tail(run_id: str, lines: int = 100) -> str:
         return await _offload(mcp_tools.get_log_tail, ws, run_id, lines)
@@ -78,6 +97,7 @@ def build_server(ws: Workspace) -> "FastMCP":
     @server.tool(
         name="list_runs",
         description="List recent recorded runs for this repository (limit 1 to 50), optionally filtered by status.",
+        annotations=read_only,
     )
     async def list_runs(limit: int = 10, status: str | None = None) -> list[dict[str, object]]:
         return await _offload(mcp_tools.list_runs, ws, limit, status)
