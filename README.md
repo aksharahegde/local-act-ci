@@ -2,6 +2,8 @@
 
 Run GitHub Actions workflows locally with nektos/act in Docker, record every run to SQLite, and inspect runs from a local dashboard, the CLI, or an AI agent over MCP.
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/aksharahegde-local-act-ci-f6ew22?v=f8a6b341d389af28fd5003e7f86e2bd7)](https://m8ven.ai/mcp/aksharahegde-local-act-ci-f6ew22?s=readme)
+
 ## Why
 
 act is the standard way to run workflows locally, but a bare `act` install leaves gaps. `lci` wraps it with:
