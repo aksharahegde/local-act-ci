@@ -44,9 +44,15 @@ def test_tools_have_complete_annotations(tmp_path: Path) -> None:
         "idempotentHint": False,
         "openWorldHint": True,
     }
-    for name in TOOLS - {"run_workflow"}:
+    assert tools["list_workflows"].annotations.model_dump(exclude={"title"}) == {
+        "readOnlyHint": True,
+        "destructiveHint": False,
+        "idempotentHint": True,
+        "openWorldHint": False,
+    }
+    for name in TOOLS - {"run_workflow", "list_workflows"}:
         assert tools[name].annotations.model_dump(exclude={"title"}) == {
-            "readOnlyHint": True,
+            "readOnlyHint": False,
             "destructiveHint": False,
             "idempotentHint": True,
             "openWorldHint": False,

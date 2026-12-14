@@ -35,6 +35,12 @@ def build_server(ws: Workspace) -> "FastMCP":
         idempotentHint=True,
         openWorldHint=False,
     )
+    reconciling_read = ToolAnnotations(
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
     run_side_effects = ToolAnnotations(
         readOnlyHint=False,
         destructiveHint=True,
@@ -72,7 +78,7 @@ def build_server(ws: Workspace) -> "FastMCP":
         description=(
             "Get a recorded run with its jobs and steps. wait_seconds (0 to 120) waits for a running run to finish."
         ),
-        annotations=read_only,
+        annotations=reconciling_read,
     )
     async def get_run(run_id: str, wait_seconds: int = 0) -> dict[str, object]:
         return await _offload(mcp_tools.get_run, ws, run_id, wait_seconds)
@@ -80,7 +86,7 @@ def build_server(ws: Workspace) -> "FastMCP":
     @server.tool(
         name="get_failing_step",
         description=f"Get the first failed job and step of a run with the last 200 log lines. {UNTRUSTED_NOTICE}",
-        annotations=read_only,
+        annotations=reconciling_read,
     )
     async def get_failing_step(run_id: str) -> dict[str, str]:
         step = await _offload(mcp_tools.get_failing_step, ws, run_id)
@@ -89,7 +95,7 @@ def build_server(ws: Workspace) -> "FastMCP":
     @server.tool(
         name="get_log_tail",
         description=f"Get the last lines (1 to 500) of a run log with secrets redacted. {UNTRUSTED_NOTICE}",
-        annotations=read_only,
+        annotations=reconciling_read,
     )
     async def get_log_tail(run_id: str, lines: int = 100) -> str:
         return await _offload(mcp_tools.get_log_tail, ws, run_id, lines)
@@ -97,7 +103,7 @@ def build_server(ws: Workspace) -> "FastMCP":
     @server.tool(
         name="list_runs",
         description="List recent recorded runs for this repository (limit 1 to 50), optionally filtered by status.",
-        annotations=read_only,
+        annotations=reconciling_read,
     )
     async def list_runs(limit: int = 10, status: str | None = None) -> list[dict[str, object]]:
         return await _offload(mcp_tools.list_runs, ws, limit, status)
