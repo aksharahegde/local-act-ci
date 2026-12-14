@@ -4,6 +4,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-14
+
+### Fixed
+
+- Corrected MCP annotations for run-inspection tools that reconcile stale running records in SQLite, so they no longer claim to be read-only.
+- Kept those tools explicitly non-destructive, idempotent and closed-world while preserving the fully read-only annotation for `list_workflows`.
+
 ## [0.1.1] - 2026-12-14
 
 ### Changed
