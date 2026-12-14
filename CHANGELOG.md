@@ -4,6 +4,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Changed
+
+- Added complete MCP tool annotations for all six tools, including explicit read-only, destructive, idempotent and open-world hints.
+- Marked `run_workflow` as destructive, non-idempotent and open-world so MCP hosts can warn before executing repository-defined workflows.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
