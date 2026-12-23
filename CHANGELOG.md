@@ -4,6 +4,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Changed
 
 - act no longer contacts the registry for images that are already present (`--pull=false`). Use `lci run --pull` to refresh images on mutable tags.
