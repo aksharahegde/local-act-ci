@@ -12,6 +12,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ### Fixed
 
 - `actions/cache` entries now persist between runs in the `act-cache-server` Docker volume. They were discarded with the act container.
+- `lci setup` no longer fails when one of GitHub's download addresses is unreachable. The image build now downloads act with `curl`, which tries the remaining addresses.
 
 ## [0.1.2] - 2026-12-14
 
