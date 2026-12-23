@@ -135,7 +135,8 @@ function renderRun(id) {
   var onlyMatches = h("input", { type: "checkbox" });
   var follow = h("input", { type: "checkbox", checked: true });
   var logEl = h("pre", { id: "log" });
-  var count = h("span", { class: "muted" });
+  var note = "Loading log...";
+  var count = h("span", { class: "muted" }, note);
   var lines = [];
   var offset = 0;
   var openJobs = {};
@@ -181,7 +182,7 @@ function renderRun(id) {
   }
 
   function updateCount() {
-    count.textContent = shownCount + " / " + lines.length + " lines";
+    count.textContent = lines.length ? shownCount + " / " + lines.length + " lines" : note;
     if (follow.checked) logEl.scrollTop = logEl.scrollHeight;
   }
 
@@ -251,6 +252,7 @@ function renderRun(id) {
         var chunk = res.text.split("\n");
         if (chunk[chunk.length - 1] === "") chunk.pop();
         chunk.forEach(function (l) { fresh.push(l); });
+        if (!lines.length) { note = "Loading log... " + fresh.length + " lines"; updateCount(); }
       }
       var more = advance > 0 && (res.status !== "running" || advance > 1000000);
       return more && logEl.isConnected ? drain(fresh) : fresh;
@@ -267,9 +269,15 @@ function renderRun(id) {
       return drain([]);
     }).then(function (fresh) {
       if (!logEl.isConnected) return;
-      if (fresh.length) addLines(fresh);
+      note = running ? "Waiting for output..." : "No log output";
+      if (fresh.length) addLines(fresh); else updateCount();
       if (running) timer = setTimeout(poll, 1500);
-    }).catch(function (e) { if (logEl.isConnected) toast(e.message); });
+    }).catch(function (e) {
+      if (!logEl.isConnected) return;
+      note = "Could not load log";
+      updateCount();
+      toast(e.message);
+    });
   }
 
   search.addEventListener("input", renderLog);

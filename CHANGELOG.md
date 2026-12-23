@@ -7,7 +7,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ### Changed
 
 - act no longer contacts the registry for images that are already present (`--pull=false`). Use `lci run --pull` to refresh images on mutable tags.
-- The dashboard loads large logs without waiting for the poll interval between chunks, and appends new lines instead of rebuilding the log view.
+- The dashboard loads large logs without waiting for the poll interval between chunks, and appends new lines instead of rebuilding the log view. The log toolbar shows loading, empty and failed states.
 
 ### Fixed
 
