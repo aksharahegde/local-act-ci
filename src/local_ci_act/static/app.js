@@ -1,6 +1,7 @@
 "use strict";
 var app = document.getElementById("app");
 var timer = null;
+var MAX_LINES = 8000;
 var tokenMatch = /^#token=([A-Za-z0-9_-]+)$/.exec(location.hash);
 if (tokenMatch) {
   sessionStorage.setItem("lciToken", tokenMatch[1]);
@@ -139,6 +140,8 @@ function renderRun(id) {
   var offset = 0;
   var openJobs = {};
   var knownJobs = "";
+  var shownCount = 0;
+  var rendered = 0;
 
   rerunBtn.addEventListener("click", function () {
     rerunBtn.disabled = true;
@@ -152,17 +155,18 @@ function renderRun(id) {
     return m ? m[1].trim() : "";
   }
 
-  function renderLog() {
+  function visible(batch) {
     var term = search.value.toLowerCase();
     var job = jobSel.value;
-    var shown = lines.filter(function (l) {
+    return batch.filter(function (l) {
       if (job && linePrefix(l) !== job) return false;
       return !(onlyMatches.checked && term && l.toLowerCase().indexOf(term) < 0);
     });
-    var cut = shown.length > 8000 ? shown.length - 8000 : 0;
-    var frag = document.createDocumentFragment();
-    if (cut) frag.appendChild(document.createTextNode("... " + cut + " earlier lines hidden, use the filter ...\n"));
-    shown.slice(cut).forEach(function (l) {
+  }
+
+  function appendLines(frag, batch) {
+    var term = search.value.toLowerCase();
+    batch.forEach(function (l) {
       var low = l.toLowerCase();
       var from = 0;
       var at = term ? low.indexOf(term) : -1;
@@ -174,9 +178,36 @@ function renderRun(id) {
       }
       frag.appendChild(document.createTextNode(l.slice(from) + "\n"));
     });
-    logEl.replaceChildren(frag);
-    count.textContent = shown.length + " / " + lines.length + " lines";
+  }
+
+  function updateCount() {
+    count.textContent = shownCount + " / " + lines.length + " lines";
     if (follow.checked) logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function renderLog() {
+    var shown = visible(lines);
+    var cut = Math.max(0, shown.length - MAX_LINES);
+    var frag = document.createDocumentFragment();
+    if (cut) frag.appendChild(document.createTextNode("... " + cut + " earlier lines hidden, use the filter ...\n"));
+    appendLines(frag, shown.slice(cut));
+    logEl.replaceChildren(frag);
+    shownCount = shown.length;
+    rendered = shown.length - cut;
+    updateCount();
+  }
+
+  function addLines(fresh) {
+    fresh.forEach(function (l) { lines.push(l); });
+    var shown = visible(fresh);
+    // Let the view grow to twice the cap before rebuilding, so a long live log is not rebuilt on every poll.
+    if (rendered + shown.length > MAX_LINES * 2) return renderLog();
+    var frag = document.createDocumentFragment();
+    appendLines(frag, shown);
+    logEl.appendChild(frag);
+    shownCount += shown.length;
+    rendered += shown.length;
+    updateCount();
   }
 
   function renderDetail(run) {
@@ -211,18 +242,34 @@ function renderRun(id) {
     }
   }
 
-  function poll() {
-    return Promise.all([api("/api/runs/" + id), api("/api/runs/" + id + "/log?offset=" + offset)]).then(function (res) {
-      renderDetail(res[0]);
-      if (res[1].text) {
-        var fresh = res[1].text.split("\n");
-        if (fresh[fresh.length - 1] === "") fresh.pop();
-        lines = lines.concat(fresh);
-        renderLog();
+  // Fetch chunks back to back until caught up. A running log can keep growing, so a small chunk ends the round.
+  function drain(fresh) {
+    return api("/api/runs/" + id + "/log?offset=" + offset).then(function (res) {
+      var advance = res.offset - offset;
+      offset = res.offset;
+      if (res.text) {
+        var chunk = res.text.split("\n");
+        if (chunk[chunk.length - 1] === "") chunk.pop();
+        chunk.forEach(function (l) { fresh.push(l); });
       }
-      offset = res[1].offset;
-      if (res[0].status !== "running" && !res[1].text) clearTimer();
-    }).catch(function (e) { toast(e.message); clearTimer(); return false; });
+      var more = advance > 0 && (res.status !== "running" || advance > 1000000);
+      return more && logEl.isConnected ? drain(fresh) : fresh;
+    });
+  }
+
+  // The next poll is scheduled only after this one ends: overlapping polls would read the same offset twice.
+  function poll() {
+    var running;
+    return api("/api/runs/" + id).then(function (run) {
+      if (!logEl.isConnected) return [];
+      running = run.status === "running";
+      renderDetail(run);
+      return drain([]);
+    }).then(function (fresh) {
+      if (!logEl.isConnected) return;
+      if (fresh.length) addLines(fresh);
+      if (running) timer = setTimeout(poll, 1500);
+    }).catch(function (e) { if (logEl.isConnected) toast(e.message); });
   }
 
   search.addEventListener("input", renderLog);
@@ -238,7 +285,7 @@ function renderRun(id) {
       h("div", { class: "logbar" }, search, jobSel, h("label", null, onlyMatches, "Only matching lines"),
         h("label", null, follow, "Follow"), h("span", { class: "grow" }), count),
       logEl));
-  poll().then(function (ok) { if (ok !== false && location.hash === "#/run/" + id) timer = setInterval(poll, 1500); });
+  poll();
 }
 
 function route() {

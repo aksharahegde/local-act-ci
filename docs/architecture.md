@@ -8,7 +8,8 @@ The container mounts:
 
 - the repository at its own host path (`-v $PWD:$PWD -w $PWD`), because act creates sibling containers that mount the workspace by host path;
 - `/var/run/docker.sock`, the daemon-side socket path, which works across Docker Desktop, OrbStack and Colima;
-- the named volume `act-cache` for act's cache;
+- the named volume `act-cache` for downloaded actions;
+- the named volume `act-cache-server` for `actions/cache` entries, so they survive between runs;
 - `~/.actrc` read-only, when present and `mount_actrc` is true.
 
 ## Modules

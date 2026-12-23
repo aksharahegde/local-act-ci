@@ -26,6 +26,8 @@ The data directory holds `runs.db`, `logs/<run_id>.log`, `server.pid`, `server.p
 
 Config values become act flags placed before the arguments given to `lci run`, so command-line arguments win. `~/.actrc` is never written.
 
+`--pull=false` is always passed, so act pulls only images that are missing locally. Images on mutable tags (for example a `postgres:16` service) are not refreshed; use `lci run --pull` to refresh them. This also overrides `--pull` in `~/.actrc`.
+
 ## Environment variables
 
 | Variable | Effect |

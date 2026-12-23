@@ -100,7 +100,7 @@ Details: [docs/security.md](https://github.com/aksharahegde/local-act-ci/blob/ma
 lci ui --stop
 uv tool uninstall local-ci-act
 docker rmi local-ci-act:<version>
-docker volume rm act-cache
+docker volume rm act-cache act-cache-server
 rm -rf "${LCI_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/local-ci-act}"
 rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/local-ci-act"
 ```

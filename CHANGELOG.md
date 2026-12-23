@@ -4,6 +4,15 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+
+- act no longer contacts the registry for images that are already present (`--pull=false`). Use `lci run --pull` to refresh images on mutable tags.
+- The dashboard loads large logs without waiting for the poll interval between chunks, and appends new lines instead of rebuilding the log view.
+
+### Fixed
+
+- `actions/cache` entries now persist between runs in the `act-cache-server` Docker volume. They were discarded with the act container.
+
 ## [0.1.2] - 2026-12-14
 
 ### Fixed

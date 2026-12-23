@@ -133,3 +133,14 @@ def test_daemon_ok_paths() -> None:
 
     assert daemon_ok(timeout)[0] is False
     assert daemon_ok(missing)[0] is False
+
+
+def test_actions_cache_server_storage_persists(tmp_path: Path) -> None:
+    a = build_act_argv(CFG, tmp_path, [], tty=False, home=tmp_path)
+    mount = a.index("act-cache-server:/root/.cache/actcache")
+    assert a[mount - 1] == "-v" and mount < a.index(CFG.image)
+
+
+def test_pull_disabled_by_default_and_overridable(tmp_path: Path) -> None:
+    a = build_act_argv(CFG, tmp_path, ["--pull"], tty=False, home=tmp_path)
+    assert a.index(CFG.image) < a.index("--pull=false") < a.index("--pull")
