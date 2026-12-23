@@ -63,11 +63,16 @@ def build_act_argv(
         "/var/run/docker.sock:/var/run/docker.sock",
         "-v",
         "act-cache:/root/.cache/act",
+        # act's actions/cache server stores outside its action cache; without this, --rm discards every saved cache.
+        "-v",
+        "act-cache-server:/root/.cache/actcache",
     ]
     actrc = home / ".actrc"
     if cfg.mount_actrc and actrc.is_file():
         argv += ["-v", f"{actrc}:/root/.actrc:ro"]
     argv.append(cfg.image)
+    # act pulls on every run by default; with false it still pulls images that are missing locally.
+    argv.append("--pull=false")
     if not _has_flag(user_args, "--env-file"):
         argv += ["--env-file", "/dev/null"]
     if (cwd / ".secrets").is_file() and not _has_flag(user_args, "--secret-file"):
